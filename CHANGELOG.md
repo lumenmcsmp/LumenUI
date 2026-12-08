@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+- Renamed from LeivurUI to LumenUI (breaking). Mod id `lumenui`, jar `lumenui-<ver>+26.3.jar`, Java package `dev.lumenmc.ui`, `LeivurScreen` -> `LumenScreen`, `LeivurUIClient` -> `LumenUIClient`, `LeivurUIModMenu` -> `LumenUIModMenu`, lang keys `leivurui.*` -> `lumenui.*`, Maven group `dev.lumenmc`, artifact `lumenui`. Dependent mods must be rebuilt against it.
+- `config/leivurui-buttons.txt` is copied once to `config/lumenui-buttons.txt` on first start; the old file is kept. InvMove's own settings for the module start fresh (module id is now `lumenui`).
+- No `provides: leivurui` on purpose: old mods would pass the dependency check and then crash with missing classes.
+
 ## 0.2.2
 - InvMove compatibility (optional): LeivurUI adds a "LeivurUI" module in InvMove's Movement tab. By default movement only works in the player inventory; containers with a LeivurUI panel or button, and LeivurUI's own screens, stop movement. Each one can be switched on. A focused LeivurUI text box always stops movement.
 

@@ -1,11 +1,11 @@
-# LeivurUI — Plan v1
+# LumenUI — Plan v1
 
 Shared GUI/UX library for all of Lei's Minecraft mods.
-Fabric 26.3 only. Separate dependency mod (`leivurui`). Thin layer over vanilla widgets, with the OpenWaypoints look as the base theme.
+Fabric 26.3 only. Separate dependency mod (`lumenui`). Thin layer over vanilla widgets, with the OpenWaypoints look as the base theme.
 
 ## Decisions
 - **Architecture:** extends vanilla `Screen` / `AbstractWidget` / `GuiGraphicsExtractor`. No custom retained-mode tree.
-- **Distribution:** its own repo and jar, `depends: leivurui` in the other mods (jar-in-jar optional later).
+- **Distribution:** its own repo and jar, `depends: lumenui` in the other mods (jar-in-jar optional later).
 - **Target:** Fabric + MC 26.3 (same loom as the other mods: `net.fabricmc.fabric-loom`).
 - **Out of v1:** HUD and HUD editor, 3D render helpers, migrating existing mods.
 - **Tests:** JUnit for pure logic (no MC classes in the logic layer). Headless captures only. No windowed gametests.
@@ -21,20 +21,20 @@ Fabric 26.3 only. Separate dependency mod (`leivurui`). Thin layer over vanilla 
 
 ## Layout
 ```
-LeivurUI/
+LumenUI/
   build.gradle.kts, gradle.properties, settings.gradle.kts
-  src/main/java/dev/leivur/ui/
+  src/main/java/dev/lumenmc/ui/
     theme/      Theme, Palette, Typography, ThemeRegistry
     layout/     UiLayout, Anchor, Insets, Column/Row/Grid
     logic/      pure, no MC imports: Paginator, Filter, Sorter, Selection, TreeModel, Validation
     widget/     Toggle, Slider, Dropdown, ColorPicker, KeybindButton, SearchBox, ListView, Table, Tree, TabBar, IconButton
-    screen/     LeivurScreen (base), ConfigScreen, ListScreen<T>, ConfirmDialog, TextPrompt, ItemPicker, ChoiceDialog, Modal
+    screen/     LumenScreen (base), ConfigScreen, ListScreen<T>, ConfirmDialog, TextPrompt, ItemPicker, ChoiceDialog, Modal
     overlay/    ContainerOverlay, SlotGrid, ContainerScreenAccess (mixin accessor)
     feedback/   Toasts, Tooltips (rich, multi-line, icon)
     a11y/       Narration, KeyNav, GamepadNav, ScaleHelper
     config/     ConfigBuilder (declarative options -> ConfigScreen), ModMenu helper
   src/test/java/...   JUnit per logic/ and layout/
-  demo/               second Gradle module, a mod that depends on leivurui
+  demo/               second Gradle module, a mod that depends on lumenui
   docs/               PLAN.md, API.md, THEME.md
 ```
 
@@ -42,13 +42,13 @@ LeivurUI/
 Each phase ends with a build, tests green and a demo screen Lei can look at.
 
 ### Phase 0 — Scaffold (DONE)
-- Repo + Gradle (clone the structure of OpenWaypoints/StashRange), `fabric.mod.json` id `leivurui`, MIT license, README.
+- Repo + Gradle (clone the structure of OpenWaypoints/StashRange), `fabric.mod.json` id `lumenui`, MIT license, README.
 - `demo` module: a mod with a keybind that opens the "component gallery".
 - CI-free; `./gradlew build test` is the gate.
 
 ### Phase 1 — Core: theme, layout, base screen (DONE)
 - `Theme`/`Palette`: colors and spacing extracted from OpenWaypoints. Theme is swappable (dark default, light, custom via a registry).
-- `LeivurScreen`: base class with title, back-stack (`parent`), standard margins, ESC handling, scale-aware layout.
+- `LumenScreen`: base class with title, back-stack (`parent`), standard margins, ESC handling, scale-aware layout.
 - `UiLayout`, `Anchor`, `Column/Row/Grid`: pure layout math. Unit tested.
 - Demo: empty themed screen, with a theme switch.
 

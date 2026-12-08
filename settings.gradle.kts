@@ -7,6 +7,6 @@ pluginManagement {
     }
 }
 
-rootProject.name = "LeivurUI"
+rootProject.name = "LumenUI"
 
 include("demo")

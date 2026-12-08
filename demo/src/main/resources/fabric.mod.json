@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "leivurui-demo",
+  "id": "lumenui-demo",
   "version": "${version}",
-  "name": "LeivurUI Demo",
-  "description": "Component gallery for LeivurUI. Press G in game to open it. Development only.",
+  "name": "LumenUI Demo",
+  "description": "Component gallery for LumenUI. Press G in game to open it. Development only.",
   "authors": [
     "LumenMC"
   ],
@@ -11,14 +11,14 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "dev.leivur.ui.demo.DemoClient"
+      "dev.lumenmc.ui.demo.DemoClient"
     ],
     "modmenu": [
-      "dev.leivur.ui.demo.DemoModMenu"
+      "dev.lumenmc.ui.demo.DemoModMenu"
     ]
   },
   "depends": {
-    "leivurui": "*",
+    "lumenui": "*",
     "fabricloader": ">=0.19.3",
     "minecraft": "~26.3-",
     "java": ">=25",

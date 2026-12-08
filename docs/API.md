@@ -1,4 +1,4 @@
-# LeivurUI API
+# LumenUI API
 
 Copy-paste examples per module. Everything is client-side, Fabric + Minecraft 26.3. The demo mod (`demo/`, key G in game)
 builds every screen below through this public API, so its source is the long version of these snippets.
@@ -9,15 +9,15 @@ Stability: `@ApiStatus.Experimental` marks anything still allowed to change befo
 ## Setup
 
 ```kotlin
-// build.gradle.kts of your mod: LeivurUI is not on a Maven repo yet, so use the release jar from GitHub
+// build.gradle.kts of your mod: LumenUI is not on a Maven repo yet, so use the release jar from GitHub
 dependencies {
-    modCompileOnly(files("libs/leivurui-0.1.6+26.3.jar"))
-    modLocalRuntime(files("libs/leivurui-0.1.6+26.3.jar"))   // dev client only; players install the mod
+    modCompileOnly(files("libs/lumenui-0.1.6+26.3.jar"))
+    modLocalRuntime(files("libs/lumenui-0.1.6+26.3.jar"))   // dev client only; players install the mod
 }
 ```
 ```json
 // fabric.mod.json
-"depends": { "leivurui": ">=0.1.6" }
+"depends": { "lumenui": ">=0.1.6" }
 ```
 
 ## Config screen + Mod Menu (`config/`)
@@ -99,7 +99,7 @@ per-cell state; clicking advances it, dragging paints. `ContainerScreenAccess.wi
 ```java
 ScreenButtons.add(screen, "mymod:sort", Component.literal("Sort"), button, () -> new int[]{x, y});
 ```
-Adds the button unless the player hid it, places it at `defaultPos` (asked every frame) plus the player's offset, and lets them drag it with the right mouse button. Manage everything in Mod Menu, LeivurUI, "Screen buttons". `ContainerOverlay.builder(...).id("mymod:panel")` gives panels the same behaviour (drag by the title).
+Adds the button unless the player hid it, places it at `defaultPos` (asked every frame) plus the player's offset, and lets them drag it with the right mouse button. Manage everything in Mod Menu, LumenUI, "Screen buttons". `ContainerOverlay.builder(...).id("mymod:panel")` gives panels the same behaviour (drag by the title).
 
 ## Toasts and tooltips (`feedback/`)
 
@@ -112,7 +112,7 @@ Toast titles carry a symbol so meaning does not rely on color; the same toast in
 
 ## Layout and theme (`layout/`, `theme/`)
 
-`LeivurScreen` is the base for your screens: title, parent back-stack, margins, ESC, `layout()`, `contentArea()`,
+`LumenScreen` is the base for your screens: title, parent back-stack, margins, ESC, `layout()`, `contentArea()`,
 `addDoneButton()`. Pure layout math: `Rect`, `Insets`, `Anchor`, `Column`, `Row`, `Grid`, `UiLayout`.
 Themes: see [THEME.md](THEME.md).
 
@@ -130,4 +130,4 @@ No Minecraft imports, unit tested: `Paginator`, `Scroller`, `Selection`, `ListMo
 
 ## InvMove compatibility
 
-With [InvMove](https://github.com/PieKing1215/InvMove) installed, LeivurUI registers an addon module (`compat/InvMoveModule`, entrypoint `invmove`). Settings are in InvMove's config, Movement tab, "LeivurUI": player inventory (on by default), containers that have a LeivurUI panel or button (off), LeivurUI screens (off). Nothing loads without InvMove.
+With [InvMove](https://github.com/PieKing1215/InvMove) installed, LumenUI registers an addon module (`compat/InvMoveModule`, entrypoint `invmove`). Settings are in InvMove's config, Movement tab, "LumenUI": player inventory (on by default), containers that have a LumenUI panel or button (off), LumenUI screens (off). Nothing loads without InvMove.

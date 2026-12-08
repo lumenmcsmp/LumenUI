@@ -3,9 +3,9 @@ plugins {
     `maven-publish`
 }
 
-group = "dev.leivur"
+group = "dev.lumenmc"
 version = "${property("mod.version")}+${property("deps.minecraft")}"
-base.archivesName = "leivurui"
+base.archivesName = "lumenui"
 
 repositories {
     mavenCentral()
@@ -50,7 +50,7 @@ tasks.test {
 publishing {
     publications {
         create<MavenPublication>("mavenJava") {
-            artifactId = "leivurui"
+            artifactId = "lumenui"
             from(components["java"])
         }
     }

@@ -1,34 +1,34 @@
 {
   "schemaVersion": 1,
-  "id": "leivurui",
+  "id": "lumenui",
   "version": "${version}",
-  "name": "LeivurUI",
-  "description": "Shared GUI/UX library for Leivur's Minecraft mods: theme, layout, widgets, config screens, lists, dialogs and container overlays. Client-side only.\n\nReport issues to: https://github.com/lumenmcsmp/LeivurUI/issues",
+  "name": "LumenUI",
+  "description": "Shared GUI/UX library for the LumenMC Minecraft mods: theme, layout, widgets, config screens, lists, dialogs and container overlays. Client-side only.\n\nReport issues to: https://github.com/lumenmcsmp/LumenUI/issues",
   "authors": [
     "LumenMC"
   ],
   "contact": {
-    "homepage": "https://github.com/lumenmcsmp/LeivurUI",
-    "sources": "https://github.com/lumenmcsmp/LeivurUI",
-    "issues": "https://github.com/lumenmcsmp/LeivurUI/issues"
+    "homepage": "https://github.com/lumenmcsmp/LumenUI",
+    "sources": "https://github.com/lumenmcsmp/LumenUI",
+    "issues": "https://github.com/lumenmcsmp/LumenUI/issues"
   },
   "license": "MIT",
-  "icon": "assets/leivurui/icon.png",
+  "icon": "assets/lumenui/icon.png",
   "environment": "*",
   "entrypoints": {
     "client": [
-      "dev.leivur.ui.LeivurUIClient"
+      "dev.lumenmc.ui.LumenUIClient"
     ],
     "modmenu": [
-      "dev.leivur.ui.settings.LeivurUIModMenu"
+      "dev.lumenmc.ui.settings.LumenUIModMenu"
     ],
     "invmove": [
-      "dev.leivur.ui.compat.InvMoveCompat"
+      "dev.lumenmc.ui.compat.InvMoveCompat"
     ]
   },
   "mixins": [
     {
-      "config": "leivurui.mixins.json",
+      "config": "lumenui.mixins.json",
       "environment": "client"
     }
   ],
