@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1
+- Keybinds are now unbound by default; assign them in Controls (only the dev-only demo mod had one: the gallery key)
+
 ## 0.3.0
 - Renamed from LeivurUI to LumenUI (breaking). Mod id `lumenui`, jar `lumenui-<ver>+26.3.jar`, Java package `dev.lumenmc.ui`, `LeivurScreen` -> `LumenScreen`, `LeivurUIClient` -> `LumenUIClient`, `LeivurUIModMenu` -> `LumenUIModMenu`, lang keys `leivurui.*` -> `lumenui.*`, Maven group `dev.lumenmc`, artifact `lumenui`. Dependent mods must be rebuilt against it.
 - `config/leivurui-buttons.txt` is copied once to `config/lumenui-buttons.txt` on first start; the old file is kept. InvMove's own settings for the module start fresh (module id is now `lumenui`).

@@ -11,7 +11,7 @@ Version 0.1.6. Theme, layout, widgets, config screens, lists and managers, dialo
 
 ## Layout
 - `src/` is the library mod (`lumenui`).
-- `demo/` is a dev-only mod (`lumenui-demo`) with a component gallery. Press `G` in game to open it.
+- `demo/` is a dev-only mod (`lumenui-demo`) with a component gallery. Assign the gallery key in Controls (keybinds are unbound by default; assign them in Controls) and press it in game to open it.
 
 ## Build
 ```

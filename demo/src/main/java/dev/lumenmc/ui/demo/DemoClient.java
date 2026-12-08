@@ -18,7 +18,7 @@ public class DemoClient implements ClientModInitializer {
     public void onInitializeClient() {
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
         galleryKey = KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key." + MOD_ID + ".gallery", InputConstants.Type.KEYBOARD, InputConstants.KEY_G, category));
+                new KeyMapping("key." + MOD_ID + ".gallery", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), category));
         ClientTickEvents.END_CLIENT_TICK.register(DemoClient::onTick);
         DemoOverlays.register();
     }
