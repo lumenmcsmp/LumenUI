@@ -77,6 +77,8 @@ public final class ListScreen<T> extends LumenScreen {
     private @Nullable ListView<T> view;
     private @Nullable Button prevBtn;
     private @Nullable Button nextBtn;
+    /** One button per bulk action while selecting; their labels carry the live count. */
+    private final List<Button> bulkButtons = new ArrayList<>();
 
     private ListScreen(Builder<T> b, @Nullable Screen parent) {
         super(b.title, parent);
@@ -210,7 +212,7 @@ public final class ListScreen<T> extends LumenScreen {
         }
         if (selection.mode()) {
             for (BulkAction<T> a : bulk) {
-                labels.add(Component.empty().append(a.label()).append(" (" + selection.count() + ")"));
+                labels.add(bulkLabel(a));
                 runs.add(() -> {
                     List<T> picked = source.get().stream().filter(t -> selection.isSelected(viewCfg.idOf.apply(t))).toList();
                     if (!picked.isEmpty()) a.run().accept(picked);
@@ -243,6 +245,9 @@ public final class ListScreen<T> extends LumenScreen {
             }).bounds(x + 22, footer1Y, 20, bh).build());
             pageW = 44 + 40;
         }
+        bulkButtons.clear();
+        int firstBulk = viewCfg.selection != null && !bulk.isEmpty() ? 1 : 0;
+        int bulkEnd = selection.mode() ? firstBulk + bulk.size() : firstBulk;
         for (int row = 0; row < footerRows; row++) {
             int from = row * extrasPerRow;
             int to = Math.min(labels.size(), from + extrasPerRow);
@@ -255,15 +260,24 @@ public final class ListScreen<T> extends LumenScreen {
             List<Rect> bc = Row.weighted(rest, gap, w);
             for (int i = from; i < to; i++) {
                 Runnable run = runs.get(i);
-                addRenderableWidget(Button.builder(labels.get(i), btn -> run.run())
+                Button button = addRenderableWidget(Button.builder(labels.get(i), btn -> run.run())
                         .bounds(bc.get(i - from).x(), y, bc.get(i - from).w(), bh).build());
+                if (i >= firstBulk && i < bulkEnd) bulkButtons.add(button);
             }
         }
         addDoneButton();
         updateButtons();
     }
 
+    private Component bulkLabel(BulkAction<T> a) {
+        return Component.empty().append(a.label()).append(" (" + selection.count() + ")");
+    }
+
     private void updateButtons() {
+        for (int i = 0; i < bulkButtons.size(); i++) {
+            Component label = bulkLabel(bulk.get(i));
+            if (!label.equals(bulkButtons.get(i).getMessage())) bulkButtons.get(i).setMessage(label);
+        }
         if (prevBtn != null) prevBtn.active = pager.page() > 0;
         if (nextBtn != null) nextBtn.active = pager.page() < pager.pages() - 1;
     }

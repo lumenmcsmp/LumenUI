@@ -81,14 +81,29 @@ public final class ButtonPrefs {
     public static ButtonPrefs parse(String text) {
         ButtonPrefs p = new ButtonPrefs();
         for (String line : text.split("\n")) {
-            String[] f = line.split("\t");
-            if (f.length != 4 || f[0].isBlank()) continue;
-            try {
-                p.put(f[0], new Entry(Boolean.parseBoolean(f[1]), Integer.parseInt(f[2].trim()), Integer.parseInt(f[3].trim())));
-            } catch (NumberFormatException ignored) {
-                // skip the line
-            }
+            Map.Entry<String, Entry> e = parseLine(line);
+            if (e != null) p.put(e.getKey(), e.getValue());
         }
         return p;
+    }
+
+    /** True when {@link #parse} would drop something the user wrote. */
+    public static boolean hasBadLines(String text) {
+        for (String line : text.split("\n")) {
+            if (!line.isBlank() && parseLine(line) == null) return true;
+        }
+        return false;
+    }
+
+    private static Map.Entry<String, Entry> parseLine(String line) {
+        String[] f = line.split("\t");
+        if (f.length != 4 || f[0].isBlank()) return null;
+        boolean enabled = f[1].trim().equalsIgnoreCase("true");
+        if (!enabled && !f[1].trim().equalsIgnoreCase("false")) return null;
+        try {
+            return Map.entry(f[0], new Entry(enabled, Integer.parseInt(f[2].trim()), Integer.parseInt(f[3].trim())));
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 }

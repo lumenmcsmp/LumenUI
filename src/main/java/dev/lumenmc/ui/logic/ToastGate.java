@@ -15,7 +15,7 @@ public final class ToastGate {
     }
 
     /** True when the toast may show now (and records it). */
-    public boolean allow(String key, long nowMs) {
+    public synchronized boolean allow(String key, long nowMs) {
         Long prev = last.get(key);
         if (prev != null && nowMs - prev < cooldownMs && nowMs >= prev) return false;
         last.put(key, nowMs);

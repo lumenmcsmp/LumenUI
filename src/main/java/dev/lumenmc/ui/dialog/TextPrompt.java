@@ -19,6 +19,8 @@ public final class TextPrompt extends Modal {
     private static final int WIDTH = 200;
 
     private final String initial;
+    /** What is in the box; kept so a window resize does not throw away the typing. */
+    private String value;
     private final int maxLength;
     private final Predicate<String> valid;
     private final Consumer<String> onDone;
@@ -29,6 +31,7 @@ public final class TextPrompt extends Modal {
                       Consumer<String> onDone) {
         super(title, parent);
         this.initial = initial;
+        this.value = initial;
         this.maxLength = maxLength;
         this.valid = valid;
         this.onDone = onDone;
@@ -59,8 +62,9 @@ public final class TextPrompt extends Modal {
         int bh = theme().buttonHeight();
         box = new EditBox(font, content.x(), content.y(), content.w(), bh, title);
         box.setMaxLength(maxLength);
-        box.setValue(initial);
+        box.setValue(value);
         box.setResponder(s -> {
+            value = s;
             if (ok != null) ok.active = accepts(s);
         });
         addRenderableWidget(box);
@@ -83,7 +87,9 @@ public final class TextPrompt extends Modal {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (event.key() == InputConstants.KEY_RETURN || event.key() == InputConstants.KEY_NUMPADENTER) {
+        boolean enter = event.key() == InputConstants.KEY_RETURN || event.key() == InputConstants.KEY_NUMPADENTER;
+        // Enter on another button (Cancel) belongs to that button.
+        if (enter && (getFocused() == null || getFocused() == box || getFocused() == ok)) {
             submit();
             return true;
         }

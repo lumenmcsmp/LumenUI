@@ -1,6 +1,7 @@
 package dev.lumenmc.ui.widget;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.lumenmc.ui.dialog.Underlay;
 import dev.lumenmc.ui.logic.DropdownModel;
 import dev.lumenmc.ui.theme.Palette;
 import dev.lumenmc.ui.theme.ThemeRegistry;
@@ -66,6 +67,7 @@ public final class Dropdown<T> extends Screen {
 
     @Override
     protected void init() {
+        Underlay.prepare(parent, width, height);
         for (Option<T> o : options) boxWidth = Math.max(boxWidth, font.width(o.label()) + 20);
         int at = 0;
         for (int i = 0; i < options.size(); i++) if (options.get(i).value().equals(selected)) at = i;
@@ -93,7 +95,7 @@ public final class Dropdown<T> extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
         Palette p = ThemeRegistry.current().palette();
-        parent.extractRenderState(g, -1, -1, partial);
+        Underlay.draw(parent, g, partial);
         g.fill(0, 0, width, height, p.backdrop());
         int h = model.visibleRows() * ROW;
         g.fill(x - 1, top - 1, x + boxWidth + 1, top + h + 1, p.popupBorder());

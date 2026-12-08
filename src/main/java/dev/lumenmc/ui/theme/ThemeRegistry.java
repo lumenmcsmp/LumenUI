@@ -24,6 +24,7 @@ public final class ThemeRegistry {
     /** Adds a theme, or replaces the one with the same id. */
     public static synchronized void register(Theme theme) {
         THEMES.put(theme.id(), theme);
+        if (current != null && current.id().equals(theme.id())) current = theme;
     }
 
     public static synchronized Theme current() {

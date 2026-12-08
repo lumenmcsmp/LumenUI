@@ -1,6 +1,6 @@
 # LumenUI API
 
-Copy-paste examples per module. Everything is client-side, Fabric + Minecraft 26.3. The demo mod (`demo/`, key G in game)
+Copy-paste examples per module. Everything is client-side, Fabric + Minecraft 26.3. The demo mod (`demo/`, gallery key unbound by default)
 builds every screen below through this public API, so its source is the long version of these snippets.
 
 Stability: `@ApiStatus.Experimental` marks anything still allowed to change before 1.0 (overlays, feedback, a11y,
@@ -11,13 +11,13 @@ Stability: `@ApiStatus.Experimental` marks anything still allowed to change befo
 ```kotlin
 // build.gradle.kts of your mod: LumenUI is not on a Maven repo yet, so use the release jar from GitHub
 dependencies {
-    modCompileOnly(files("libs/lumenui-0.1.6+26.3.jar"))
-    modLocalRuntime(files("libs/lumenui-0.1.6+26.3.jar"))   // dev client only; players install the mod
+    modCompileOnly(files("libs/lumenui-0.3.2+26.3.jar"))
+    modLocalRuntime(files("libs/lumenui-0.3.2+26.3.jar"))   // dev client only; players install the mod
 }
 ```
 ```json
 // fabric.mod.json
-"depends": { "lumenui": ">=0.1.6" }
+"depends": { "lumenui": ">=0.3.0" }
 ```
 
 ## Config screen + Mod Menu (`config/`)

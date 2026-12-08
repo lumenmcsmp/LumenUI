@@ -22,5 +22,16 @@
   "lumenui.narrator.hex": "hexadecimal",
   "lumenui.invmove.inventory": "Inventario del jugador",
   "lumenui.invmove.containers": "Cofres y otros contenedores",
-  "lumenui.invmove.screens": "Pantallas de LumenUI"
+  "lumenui.invmove.screens": "Pantallas de LumenUI",
+  "lumenui.config.range": "%s: de %s a %s",
+  "lumenui.item_picker.count": "%s ítems",
+  "lumenui.list.group_all": "Sel.",
+  "lumenui.list.group_none": "Nada",
+  "lumenui.narrator.items": "%s ítems",
+  "lumenui.narrator.expanded": "desplegado",
+  "lumenui.narrator.collapsed": "contraído",
+  "lumenui.narrator.position": "%s de %s",
+  "lumenui.narrator.grid": "Cuadrícula de %s por %s casillas",
+  "lumenui.narrator.toggle": "interruptor",
+  "lumenui.narrator.slider": "control deslizante"
 }

@@ -242,6 +242,7 @@ public abstract class RowsWidget<R> extends AbstractWidget {
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
         if (!isMouseOver(mx, my)) return false;
         int dir = -(int) Math.signum(sy);
+        if (dir == 0) return false; // sideways scroll
         if (paged) {
             if (dir > 0) pager.next();
             else pager.prev();

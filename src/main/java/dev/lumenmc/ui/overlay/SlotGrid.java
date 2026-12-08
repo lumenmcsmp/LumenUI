@@ -117,7 +117,7 @@ public final class SlotGrid extends AbstractWidget {
 
     @Override
     protected void updateWidgetNarration(NarrationElementOutput out) {
-        out.add(NarratedElementType.TITLE, Component.literal(model.columns() + " by " + model.rows() + " slot grid"));
+        out.add(NarratedElementType.TITLE, Component.translatable("lumenui.narrator.grid", model.columns(), model.rows()));
         int i = focus.index();
         if (i >= 0) {
             out.add(NarratedElementType.POSITION, Component.translatable("lumenui.narrator.cell", i % model.columns() + 1, i / model.columns() + 1, String.valueOf(model.get(i))));

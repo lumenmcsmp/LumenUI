@@ -16,14 +16,15 @@ public final class Narration {
     }
 
     public static Component toggle(Component label, boolean on) {
-        return control(label, "toggle", on ? "on" : "off");
+        return control(label, Component.translatable("lumenui.narrator.toggle").getString(),
+                Component.translatable(on ? "options.on" : "options.off").getString());
     }
 
     public static Component slider(Component label, String valueText) {
-        return control(label, "slider", valueText);
+        return control(label, Component.translatable("lumenui.narrator.slider").getString(), valueText);
     }
 
     public static Component position(int index, int count) {
-        return Component.literal((index + 1) + " of " + count);
+        return Component.translatable("lumenui.narrator.position", index + 1, count);
     }
 }

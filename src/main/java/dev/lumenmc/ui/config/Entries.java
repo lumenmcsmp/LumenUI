@@ -293,7 +293,7 @@ final class Entries {
         @Override
         public AbstractWidget createWidget(Screen owner, Font font, int width) {
             EditBox box = new EditBox(font, 0, 0, width, 20, label);
-            box.setHint(Component.empty().append(label).append(": " + min + " to " + max));
+            box.setHint(Component.translatable("lumenui.config.range", label, Integer.toString(min), Integer.toString(max)));
             box.setMaxLength(Math.max(Integer.toString(min).length(), Integer.toString(max).length()));
             box.setValue(Integer.toString(get.getAsInt()));
             box.setResponder(text -> {
@@ -343,7 +343,7 @@ final class Entries {
         @Override
         public AbstractWidget createWidget(Screen owner, Font font, int width) {
             EditBox box = new EditBox(font, 0, 0, width, 20, label);
-            box.setHint(Component.empty().append(label).append(": " + show(min) + " to " + show(max)));
+            box.setHint(Component.translatable("lumenui.config.range", label, show(min), show(max)));
             box.setMaxLength(16);
             box.setValue(show(get.getAsDouble()));
             box.setResponder(text -> {

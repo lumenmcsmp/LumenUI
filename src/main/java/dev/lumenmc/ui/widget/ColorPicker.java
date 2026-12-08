@@ -1,6 +1,7 @@
 package dev.lumenmc.ui.widget;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.lumenmc.ui.dialog.Underlay;
 import dev.lumenmc.ui.logic.Hsv;
 import dev.lumenmc.ui.theme.Palette;
 import dev.lumenmc.ui.theme.ThemeRegistry;
@@ -83,6 +84,7 @@ public final class ColorPicker extends Screen {
 
     @Override
     protected void init() {
+        Underlay.prepare(parent, width, height);
         panelW = PAD * 2 + SQUARE + GAP + HUE_W;
         panelH = PAD + font.lineHeight + 6 + SQUARE + 8 + 20 + 6 + 20 + PAD;
         panelX = (width - panelW) / 2;
@@ -141,7 +143,7 @@ public final class ColorPicker extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
         Palette p = ThemeRegistry.current().palette();
-        parent.extractRenderState(g, -1, -1, partial);
+        Underlay.draw(parent, g, partial);
         g.fill(0, 0, width, height, p.backdrop());
         g.fill(panelX - 1, panelY - 1, panelX + panelW + 1, panelY + panelH + 1, p.popupBorder());
         g.fill(panelX, panelY, panelX + panelW, panelY + panelH, p.popupFill());

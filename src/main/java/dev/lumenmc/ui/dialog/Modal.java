@@ -42,6 +42,7 @@ public abstract class Modal extends Screen {
 
     @Override
     protected void init() {
+        Underlay.prepare(parent, width, height);
         int w = Math.max(contentWidth(), font.width(title)) + PAD * 2;
         int h = PAD + font.lineHeight + 8 + contentHeight() + PAD;
         panel = new Rect((width - w) / 2, Math.max(4, (height - h) / 2), w, h);
@@ -61,7 +62,7 @@ public abstract class Modal extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
         Palette p = palette();
-        parent.extractRenderState(g, -1, -1, partial);
+        Underlay.draw(parent, g, partial);
         g.fill(0, 0, width, height, p.backdrop());
         g.fill(panel.x() - 1, panel.y() - 1, panel.right() + 1, panel.bottom() + 1, p.popupBorder());
         g.fill(panel.x(), panel.y(), panel.right(), panel.bottom(), p.popupFill());

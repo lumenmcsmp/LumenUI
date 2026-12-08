@@ -1,11 +1,11 @@
 package dev.lumenmc.ui.compat;
 
 import dev.lumenmc.ui.overlay.Decorated;
-import dev.lumenmc.ui.screen.LumenScreen;
 import me.pieking1215.invmove.InvMoveConfig;
 import me.pieking1215.invmove.module.CVComponent;
 import me.pieking1215.invmove.module.ModuleImpl;
 import me.pieking1215.invmove.module.config.ConfigBool;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -40,7 +40,10 @@ public final class InvMoveModule extends ModuleImpl {
 
     @Override
     public Movement shouldAllowMovement(Screen screen) {
-        if (screen instanceof LumenScreen) return screens.get() ? Movement.PASS : Movement.SUGGEST_DISABLE;
+        if (OwnScreens.is(screen.getClass())) {
+            if (screen.getFocused() instanceof EditBox) return Movement.FORCE_DISABLE;
+            return screens.get() ? Movement.PASS : Movement.SUGGEST_DISABLE;
+        }
         if (!(screen instanceof AbstractContainerScreen<?>) || !Decorated.is(screen)) return Movement.PASS;
         if (Decorated.typing(screen)) return Movement.FORCE_DISABLE;
         boolean allowed = screen instanceof InventoryScreen ? inventory.get() : containers.get();

@@ -110,7 +110,8 @@ public final class ListView<T> extends RowsWidget<ListModel.Row<T>> {
     protected Component describe(ListModel.Row<T> row) {
         if (row instanceof ListModel.Group<T> grp) {
             return Component.empty().append(cfg.groupLabel.apply(grp.id()))
-                    .append(", " + grp.count() + " items, " + (grp.collapsed() ? "collapsed" : "expanded"));
+                    .append(", ").append(Component.translatable("lumenui.narrator.items", grp.count())).append(", ")
+                    .append(Component.translatable(grp.collapsed() ? "lumenui.narrator.collapsed" : "lumenui.narrator.expanded"));
         }
         T item = ((ListModel.Item<T>) row).item();
         Component out = Component.empty().append(cfg.title.apply(item));
@@ -145,7 +146,7 @@ public final class ListView<T> extends RowsWidget<ListModel.Row<T>> {
         }
         if (selectMode()) {
             boolean all = cfg.selection.allSelected(ids(members));
-            drawButton(g, font, acts.get(acts.size() - 1), Component.literal(all ? "None" : "Sel"), true, p);
+            drawButton(g, font, acts.get(acts.size() - 1), Component.translatable(all ? "lumenui.list.group_none" : "lumenui.list.group_all"), true, p);
         }
     }
 
@@ -243,6 +244,9 @@ public final class ListView<T> extends RowsWidget<ListModel.Row<T>> {
     protected void activate(ListModel.Row<T> row) {
         if (row instanceof ListModel.Group<T> grp) {
             model.toggleCollapsed(grp.id());
+            changed();
+        } else if (selectMode()) {
+            cfg.selection.toggle(cfg.idOf.apply(((ListModel.Item<T>) row).item()));
             changed();
         } else if (cfg.onActivate != null) {
             cfg.onActivate.accept(((ListModel.Item<T>) row).item());

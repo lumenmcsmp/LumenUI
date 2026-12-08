@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.2
+Bug pass. No public API changes; mods built against 0.3.0/0.3.1 only need the new jar.
+- Fixed: crash when a dialog, dropdown or colour picker had no parent screen (a confirm dialog opened from a keybind), or a parent that had never been shown (a help dialog over a freshly built config screen).
+- Fixed: crash opening `ItemPicker` from the title screen ("Components not bound yet"). Without a loaded world it shows letters instead of icons.
+- Fixed: `ItemPicker` pulled the parent back over a screen that `onPick` had opened.
+- Fixed: bulk action buttons in `ListScreen` kept showing "(0)" while rows were being ticked.
+- Fixed: Enter on a row in select mode now ticks it instead of activating it.
+- Fixed: `TextPrompt` lost the typed text on a window resize, and Enter confirmed even with Cancel focused.
+- Fixed: `ChoiceDialog` with many choices ran off the screen; the list now scrolls (wheel, PageUp/PageDown).
+- Fixed: long section headers in config screens (the "Screen buttons" hint) were cut off; they wrap now.
+- Fixed: a sideways scroll turned the page back in paged lists and the item picker; the item grid could overlap its info line.
+- Fixed: a `lumenui-buttons.txt` with unreadable lines was overwritten on the next save; the original is now kept as `lumenui-buttons.txt.broken`. A misspelled `true` no longer hides a button.
+- Fixed: every container screen with an overlay stayed in memory, and a text box focused before a resize could keep InvMove movement blocked.
+- Fixed: InvMove's "LumenUI screens" switch ignored dialogs, dropdowns and the colour picker; a focused text box on any of them now stops movement.
+- Fixed: `Toasts` from several threads could throw `ConcurrentModificationException`.
+- Fixed: registering the current theme again now applies it.
+- Translated the remaining English texts (group select buttons, item count, number box hint, narrator).
+
 ## 0.3.1
 - Keybinds are now unbound by default; assign them in Controls (only the dev-only demo mod had one: the gallery key)
 

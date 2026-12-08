@@ -22,5 +22,16 @@
   "lumenui.narrator.hex": "hex",
   "lumenui.invmove.inventory": "Player inventory",
   "lumenui.invmove.containers": "Chests and other containers",
-  "lumenui.invmove.screens": "LumenUI screens"
+  "lumenui.invmove.screens": "LumenUI screens",
+  "lumenui.config.range": "%s: %s to %s",
+  "lumenui.item_picker.count": "%s items",
+  "lumenui.list.group_all": "Sel",
+  "lumenui.list.group_none": "None",
+  "lumenui.narrator.items": "%s items",
+  "lumenui.narrator.expanded": "expanded",
+  "lumenui.narrator.collapsed": "collapsed",
+  "lumenui.narrator.position": "%s of %s",
+  "lumenui.narrator.grid": "%s by %s slot grid",
+  "lumenui.narrator.toggle": "toggle",
+  "lumenui.narrator.slider": "slider"
 }

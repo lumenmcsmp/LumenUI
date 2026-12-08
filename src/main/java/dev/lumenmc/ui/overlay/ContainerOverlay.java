@@ -177,7 +177,7 @@ public final class ContainerOverlay {
             // Place first, then build: the widgets are created directly in their final position.
             layout();
             cfg.content.build(inner(), widgets::add);
-            Decorated.mark(screen, () -> focused instanceof EditBox);
+            Decorated.setTyping(screen, cfg, false); // a re-init starts without focus
 
             ScreenEvents.beforeExtract(screen).register((s, g, mx, my, d) -> layout());
             ScreenEvents.afterExtract(screen).register((s, g, mx, my, d) -> draw(g, mx, my, d));
@@ -277,6 +277,7 @@ public final class ContainerOverlay {
             if (focused != null) focused.setFocused(false);
             focused = wd;
             if (wd != null) wd.setFocused(true);
+            Decorated.setTyping(screen, cfg, wd instanceof EditBox);
         }
     }
 

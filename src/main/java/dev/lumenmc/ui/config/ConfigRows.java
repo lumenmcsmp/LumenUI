@@ -4,6 +4,7 @@ import dev.lumenmc.ui.logic.Search;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.ToIntFunction;
 
 /** Turns entries + a search query into the flat list of rows a config screen shows. Pure logic. */
 final class ConfigRows {
@@ -44,10 +45,19 @@ final class ConfigRows {
 
     /** Stacks rows vertically; returns them with their Y. Total height is {@link #totalHeight}. */
     public static List<Placed> place(List<Row> rows, int headerH, int itemH) {
+        return place(rows, h -> headerH, itemH);
+    }
+
+    /** A header grows by one line pitch for every extra line its text wraps to. */
+    static int headerHeight(int oneLine, int lines, int linePitch) {
+        return oneLine + Math.max(0, lines - 1) * linePitch;
+    }
+
+    static List<Placed> place(List<Row> rows, ToIntFunction<Header> headerH, int itemH) {
         List<Placed> out = new ArrayList<>(rows.size());
         int y = 0;
         for (Row r : rows) {
-            int h = r instanceof Header ? headerH : itemH;
+            int h = r instanceof Header header ? headerH.applyAsInt(header) : itemH;
             out.add(new Placed(r, y, h));
             y += h;
         }

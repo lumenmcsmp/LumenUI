@@ -49,7 +49,8 @@ public final class Tree<T> extends RowsWidget<TreeModel.Row<T>> {
     @Override
     protected Component describe(TreeModel.Row<T> row) {
         Component out = Component.empty().append(label.apply(row.node().data()));
-        if (!row.node().children().isEmpty()) out = out.copy().append(row.expanded() ? ", expanded" : ", collapsed");
+        if (!row.node().children().isEmpty()) out = out.copy().append(", ")
+                    .append(Component.translatable(row.expanded() ? "lumenui.narrator.expanded" : "lumenui.narrator.collapsed"));
         return out;
     }
 

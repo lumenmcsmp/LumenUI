@@ -15,6 +15,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -92,7 +93,8 @@ public final class ConfigScreen extends LumenScreen {
     /** Applies the search filter and the scroll offset to every entry widget. */
     private void relayout() {
         List<ConfigRows.Row> rows = ConfigRows.flatten(entries, query);
-        placed = ConfigRows.place(rows, HEADER_H, ITEM_H);
+        placed = ConfigRows.place(rows, h -> ConfigRows.headerHeight(HEADER_H, headerLines(h.section()).size(), font.lineHeight + 1),
+                ITEM_H);
         scroller.setContent(ConfigRows.totalHeight(placed));
         for (int i = 0; i < entries.size(); i++) {
             setShown(i, false, 0);
@@ -104,6 +106,10 @@ public final class ConfigScreen extends LumenScreen {
                 setShown(entries.indexOf(item.entry()), inside, y);
             }
         }
+    }
+
+    private List<FormattedCharSequence> headerLines(String section) {
+        return font.split(Component.literal(section), viewport.w() - BAR_W - 2);
     }
 
     private void setShown(int index, boolean shown, int y) {
@@ -124,7 +130,7 @@ public final class ConfigScreen extends LumenScreen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         // Reset buttons enable themselves once the value differs from the default.
-        for (int i = 0; i < entries.size(); i++) {
+        for (int i = 0; i < widgets.size(); i++) {
             if (widgets.get(i).visible) resets.get(i).active = !entries.get(i).isDefault();
         }
         super.extractRenderState(g, mouseX, mouseY, delta);
@@ -133,10 +139,15 @@ public final class ConfigScreen extends LumenScreen {
         for (ConfigRows.Placed pl : placed) {
             if (pl.row() instanceof ConfigRows.Header h) {
                 int y = viewport.y() + pl.y() - scroller.offset();
-                if (y + HEADER_H > viewport.y() && y < viewport.bottom()) {
-                    g.text(font, h.section(), viewport.x(), y + 8, p.textMuted());
-                    g.fill(viewport.x() + font.width(h.section()) + 6, y + 12, viewport.right() - BAR_W - 2, y + 13,
-                            p.panel());
+                if (y + pl.height() > viewport.y() && y < viewport.bottom()) {
+                    List<FormattedCharSequence> lines = headerLines(h.section());
+                    for (int i = 0; i < lines.size(); i++) {
+                        g.text(font, lines.get(i), viewport.x(), y + 8 + i * (font.lineHeight + 1), p.textMuted());
+                    }
+                    if (lines.size() == 1) {
+                        g.fill(viewport.x() + font.width(h.section()) + 6, y + 12, viewport.right() - BAR_W - 2, y + 13,
+                                p.panel());
+                    }
                 }
             }
         }

@@ -47,7 +47,7 @@ public final class ScreenButtons {
         if (!prefs.isEnabled(id)) return false;
 
         Screens.getWidgets(screen).add(button);
-        Decorated.mark(screen, () -> false);
+        Decorated.mark(screen);
         Drag drag = new Drag();
         place(screen, id, button, defaultPos, prefs);
 
