@@ -3,14 +3,14 @@
   "id": "leivurui",
   "version": "${version}",
   "name": "LeivurUI",
-  "description": "Shared GUI/UX library for Leivur's Minecraft mods: theme, layout, widgets, config screens, lists, dialogs and container overlays. Client-side only.\n\nReport issues to: https://github.com/LeivurGargiulo/LeivurUI/issues",
+  "description": "Shared GUI/UX library for Leivur's Minecraft mods: theme, layout, widgets, config screens, lists, dialogs and container overlays. Client-side only.\n\nReport issues to: https://github.com/lumenmcsmp/LeivurUI/issues",
   "authors": [
-    "LeivurGargiulo"
+    "LumenMC"
   ],
   "contact": {
-    "homepage": "https://github.com/LeivurGargiulo/LeivurUI",
-    "sources": "https://github.com/LeivurGargiulo/LeivurUI",
-    "issues": "https://github.com/LeivurGargiulo/LeivurUI/issues"
+    "homepage": "https://github.com/lumenmcsmp/LeivurUI",
+    "sources": "https://github.com/lumenmcsmp/LeivurUI",
+    "issues": "https://github.com/lumenmcsmp/LeivurUI/issues"
   },
   "license": "MIT",
   "icon": "assets/leivurui/icon.png",

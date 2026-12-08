@@ -2,7 +2,7 @@
 
 A shared GUI/UX library for Leivur's Minecraft mods (Fabric, Minecraft 26.3). Client-side only.
 
-**Report issues to:** https://github.com/LeivurGargiulo/LeivurUI/issues
+**Report issues to:** https://github.com/lumenmcsmp/LeivurUI/issues
 
 Thin layer over the vanilla widgets: a theme, layout helpers, reusable widgets, config screens, list/manager screens, dialogs and container overlays, all built from the GUI patterns repeated across the mods.
 
