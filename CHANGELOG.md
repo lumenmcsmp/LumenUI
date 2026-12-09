@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+- Fixed: list rows without an item icon no longer leave a blank gap at the left; long titles and subtitles end in "..." instead of being cut mid-letter.
+- New: `ListScreen.Builder.hideDisabledActions()` leaves out row buttons that are disabled for an item, giving the title more room.
+- Changed: in `ListScreen` the search box is as wide as the sort and filter dropdowns, so their labels fit.
+
 ## 0.4.0
 - New: `ScreenButtons.addStacked`, a self-stacking button column. Buttons are placed top-down by priority and skip every other visible widget, including buttons added with `add`. Hidden and dragged buttons keep their saved choice. `add` is unchanged.
 - Fixed: whole number fields in config screens cut what you typed to the length of the maximum (1000 was saved as 100). Number fields now show an invalid value in red and keep the last valid one.

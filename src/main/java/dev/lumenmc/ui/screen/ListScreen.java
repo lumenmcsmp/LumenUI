@@ -160,7 +160,7 @@ public final class ListScreen<T> extends LumenScreen {
 
         int[] weights = new int[1 + (sorts.isEmpty() ? 0 : 1) + filters.size()];
         java.util.Arrays.fill(weights, 1);
-        weights[0] = 2;
+        weights[0] = 1;
         List<Rect> cells = Row.weighted(new Rect(l.left(), controlsY, l.width(), bh), gap, weights);
         int ci = 0;
         Rect sr = cells.get(ci++);
@@ -353,6 +353,12 @@ public final class ListScreen<T> extends LumenScreen {
         /** Small button at the right of every row. */
         public Builder<T> action(ListView.RowAction<T> a) {
             cfg.actions.add(a);
+            return this;
+        }
+
+        /** Leave out row actions that are disabled for an item instead of drawing them greyed (more room for the title). */
+        public Builder<T> hideDisabledActions() {
+            cfg.hideDisabledActions = true;
             return this;
         }
 

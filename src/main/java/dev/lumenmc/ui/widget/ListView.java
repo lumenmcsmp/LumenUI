@@ -49,6 +49,8 @@ public final class ListView<T> extends RowsWidget<ListModel.Row<T>> {
         public @Nullable Function<T, Integer> swatch;
         public @Nullable Function<T, ItemStack> icon;
         public Function<T, String> idOf = t -> String.valueOf(t);
+        /** Leave out row actions that are disabled for an item instead of drawing them greyed, freeing room for the title. */
+        public boolean hideDisabledActions;
         public @Nullable Selection<String> selection;
         public final List<RowAction<T>> actions = new ArrayList<>();
         public final List<GroupAction<T>> groupActions = new ArrayList<>();
@@ -88,6 +90,21 @@ public final class ListView<T> extends RowsWidget<ListModel.Row<T>> {
             return w;
         }
         return cfg.actions.stream().mapToInt(RowAction::width).toArray();
+    }
+
+    /** Indices into {@code cfg.actions} of the buttons drawn for this item (all of them unless disabled ones are hidden). */
+    private List<Integer> shownActions(T item) {
+        List<Integer> out = new ArrayList<>();
+        for (int i = 0; i < cfg.actions.size(); i++) {
+            if (!cfg.hideDisabledActions || cfg.actions.get(i).enabled().test(item)) out.add(i);
+        }
+        return out;
+    }
+
+    private List<Rect> itemActionRects(Rect row, List<Integer> shown) {
+        int[] w = new int[shown.size()];
+        for (int i = 0; i < w.length; i++) w[i] = cfg.actions.get(shown.get(i)).width();
+        return Row.rightAligned(inner(row), GAP, w);
     }
 
     private boolean selectMode() {
@@ -166,21 +183,35 @@ public final class ListView<T> extends RowsWidget<ListModel.Row<T>> {
             x += 7;
         }
         if (cfg.icon != null) {
-            g.item(cfg.icon.apply(item), x, r.centerY() - 8);
-            x += 20;
+            ItemStack stack = cfg.icon.apply(item);
+            // No icon, no blank gap: the title starts at the row's left edge.
+            if (!stack.isEmpty()) {
+                g.item(stack, x, r.centerY() - 8);
+                x += 20;
+            }
         }
-        List<Rect> acts = actionRects(r, false);
+        List<Integer> shown = shownActions(item);
+        List<Rect> acts = itemActionRects(r, shown);
         int free = Row.freeRight(acts, inner(r), GAP) - GAP;
         g.enableScissor(x, r.y(), Math.max(x, free), r.bottom());
         boolean two = cfg.subtitle != null && rowH >= 20;
         int ty = two ? r.y() + 3 : r.centerY() - font.lineHeight / 2;
-        g.text(font, cfg.title.apply(item), x, ty, p.text());
-        if (two) g.text(font, cfg.subtitle.apply(item), x, ty + 10, p.textMuted());
+        g.text(font, fit(font, cfg.title.apply(item), free - x), x, ty, p.text());
+        if (two) g.text(font, fit(font, cfg.subtitle.apply(item), free - x), x, ty + 10, p.textMuted());
         g.disableScissor();
-        for (int i = 0; i < cfg.actions.size(); i++) {
-            RowAction<T> a = cfg.actions.get(i);
+        for (int i = 0; i < shown.size(); i++) {
+            RowAction<T> a = cfg.actions.get(shown.get(i));
             drawButton(g, font, acts.get(i), a.label().apply(item), a.enabled().test(item), p);
         }
+    }
+
+    /** The text cut to {@code max} pixels with an ellipsis, keeping its colours, so a long title never stops mid-letter. */
+    private static net.minecraft.util.FormattedCharSequence fit(Font font, Component text, int max) {
+        if (max <= 0 || font.width(text) <= max) return text.getVisualOrderText();
+        var head = font.substrByWidth(text, Math.max(0, max - font.width("...")));
+        return net.minecraft.util.FormattedCharSequence.composite(
+                net.minecraft.locale.Language.getInstance().getVisualOrder(head),
+                Component.literal("...").getVisualOrderText());
     }
 
     private void drawButton(GuiGraphicsExtractor g, Font font, Rect b, Component label, boolean enabled, Palette p) {
@@ -219,9 +250,10 @@ public final class ListView<T> extends RowsWidget<ListModel.Row<T>> {
             return;
         }
         T item = ((ListModel.Item<T>) row).item();
-        List<Rect> acts = actionRects(r, false);
+        List<Integer> shown = shownActions(item);
+        List<Rect> acts = itemActionRects(r, shown);
         for (int i = 0; i < acts.size(); i++) {
-            RowAction<T> a = cfg.actions.get(i);
+            RowAction<T> a = cfg.actions.get(shown.get(i));
             if (acts.get(i).contains(mx, my)) {
                 if (a.enabled().test(item)) {
                     clickSound();
