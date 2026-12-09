@@ -185,7 +185,7 @@ public final class ListView<T> extends RowsWidget<ListModel.Row<T>> {
         if (cfg.icon != null) {
             ItemStack stack = cfg.icon.apply(item);
             // No icon, no blank gap: the title starts at the row's left edge.
-            if (!stack.isEmpty()) {
+            if (stack != null && !stack.isEmpty()) {
                 g.item(stack, x, r.centerY() - 8);
                 x += 20;
             }

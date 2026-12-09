@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.3
+- Fixed: a list whose icon function returns null for an item no longer crashes the row (it is drawn like an item without an icon).
+
 ## 0.4.2
 - Changed: InvMove's "Chests and other containers" switch is on by default, so you can walk with a chest or other container open. It was off, and blocked movement on every container with a LumenUI button or panel. Existing InvMove configs keep their saved value (turn it on in InvMove > Movement > LumenUI, or delete `config/invmove/lumenui.json`).
 
