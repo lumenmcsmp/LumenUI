@@ -14,7 +14,7 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
  * LumenUI's entry in InvMove (Movement tab, "LumenUI"). Three switches, all about screens that carry LumenUI content:
  * <ul>
  *   <li>{@code inventory} (on): the player inventory keeps InvMove's own setting.</li>
- *   <li>{@code containers} (off): chests, furnaces and every other container that has a LumenUI panel or button.</li>
+ *   <li>{@code containers} (on): chests, furnaces and every other container that has a LumenUI panel or button.</li>
  *   <li>{@code screens} (off): LumenUI's own screens (settings, lists, pickers, dialogs).</li>
  * </ul>
  * An off switch stops movement on those screens; an on switch leaves the decision to InvMove. A focused LumenUI text
@@ -23,7 +23,7 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 public final class InvMoveModule extends ModuleImpl {
     private final ConfigBool inventory = m_config.bool("lumenui.invmove.inventory", "inventory", true)
             .textFn(InvMoveConfig.MOVEMENT_YES_NO_TEXT);
-    private final ConfigBool containers = m_config.bool("lumenui.invmove.containers", "containers", false)
+    private final ConfigBool containers = m_config.bool("lumenui.invmove.containers", "containers", true)
             .textFn(InvMoveConfig.MOVEMENT_YES_NO_TEXT);
     private final ConfigBool screens = m_config.bool("lumenui.invmove.screens", "screens", false)
             .textFn(InvMoveConfig.MOVEMENT_YES_NO_TEXT);
