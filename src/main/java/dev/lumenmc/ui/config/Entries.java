@@ -263,6 +263,10 @@ final class Entries {
         }
     }
 
+    private static final int MAX_TYPED = 11;
+    private static final int TEXT_OK = 0xFFE0E0E0;
+    private static final int TEXT_BAD = 0xFFFF5555;
+
     /** A whole number typed in a box; it applies as you type once the text is a value inside [min, max]. */
     public static final class IntField extends Base {
         private final IntSupplier get;
@@ -290,20 +294,25 @@ final class Entries {
             set.accept(def);
         }
 
+        /** Applies the text if it is a number inside [min, max]; false otherwise (the stored value is kept). */
+        boolean accept(String text) {
+            try {
+                int v = Integer.parseInt(text);
+                if (v < min || v > max) return false;
+                set.accept(v);
+                return true;
+            } catch (NumberFormatException e) {
+                return false; // half typed ("", "-")
+            }
+        }
+
         @Override
         public AbstractWidget createWidget(Screen owner, Font font, int width) {
             EditBox box = new EditBox(font, 0, 0, width, 20, label);
             box.setHint(Component.translatable("lumenui.config.range", label, Integer.toString(min), Integer.toString(max)));
-            box.setMaxLength(Math.max(Integer.toString(min).length(), Integer.toString(max).length()));
+            box.setMaxLength(MAX_TYPED); // never cut what is typed: an out of range value shows in red instead
             box.setValue(Integer.toString(get.getAsInt()));
-            box.setResponder(text -> {
-                try {
-                    int v = Integer.parseInt(text);
-                    if (v >= min && v <= max) set.accept(v);
-                } catch (NumberFormatException ignored) {
-                    // half typed ("", "-"): wait for the rest
-                }
-            });
+            box.setResponder(text -> box.setTextColor(accept(text) ? TEXT_OK : TEXT_BAD));
             if (tooltip != null) box.setTooltip(net.minecraft.client.gui.components.Tooltip.create(tooltip));
             return box;
         }
@@ -347,12 +356,15 @@ final class Entries {
             box.setMaxLength(16);
             box.setValue(show(get.getAsDouble()));
             box.setResponder(text -> {
+                boolean ok = false;
                 try {
                     double v = Double.parseDouble(text.trim());
-                    if (Double.isFinite(v) && v >= min && v <= max) set.accept(v);
+                    ok = Double.isFinite(v) && v >= min && v <= max;
+                    if (ok) set.accept(v);
                 } catch (NumberFormatException ignored) {
                     // half typed ("", "-", "1."): wait for the rest
                 }
+                box.setTextColor(ok ? TEXT_OK : TEXT_BAD);
             });
             if (tooltip != null) box.setTooltip(net.minecraft.client.gui.components.Tooltip.create(tooltip));
             return box;

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+- New: `ScreenButtons.addStacked`, a self-stacking button column. Buttons are placed top-down by priority and skip every other visible widget, including buttons added with `add`. Hidden and dragged buttons keep their saved choice. `add` is unchanged.
+- Fixed: whole number fields in config screens cut what you typed to the length of the maximum (1000 was saved as 100). Number fields now show an invalid value in red and keep the last valid one.
+
 ## 0.3.2
 Bug pass. No public API changes; mods built against 0.3.0/0.3.1 only need the new jar.
 - Fixed: crash when a dialog, dropdown or colour picker had no parent screen (a confirm dialog opened from a keybind), or a parent that had never been shown (a help dialog over a freshly built config screen).

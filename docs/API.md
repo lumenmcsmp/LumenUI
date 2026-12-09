@@ -101,6 +101,8 @@ ScreenButtons.add(screen, "mymod:sort", Component.literal("Sort"), button, () ->
 ```
 Adds the button unless the player hid it, places it at `defaultPos` (asked every frame) plus the player's offset, and lets them drag it with the right mouse button. Manage everything in Mod Menu, LumenUI, "Screen buttons". `ContainerOverlay.builder(...).id("mymod:panel")` gives panels the same behaviour (drag by the title).
 
+`ScreenButtons.addStacked(screen, id, name, button, columnTop, movedBase, priority)` (0.4.0) puts the button in a column that stacks itself: lowest priority first, going down from `columnTop`, skipping other visible widgets. A button the player dragged leaves the column and sits at `movedBase` plus the saved offset.
+
 ## Toasts and tooltips (`feedback/`)
 
 ```java
