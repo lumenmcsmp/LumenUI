@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+- Added: the **Lumen hub**, one screen with the settings of every installed Lumen mod (any mod whose id starts with `lumen` and has a Mod Menu config screen shows up by itself; a mod without Mod Menu calls `LumenHub.register`). The search box also looks inside each mod's options, so typing a setting name finds the mod that has it. Open it with `/lumenui`, with the "Open the Lumen hub" key (unbound until you pick one in Controls) or from Mod Menu > LumenUI.
+- Added: a **Keys** page (`/lumenui keys`, or the first row of the hub) listing every Lumen key binding grouped by mod, with rebinding, per-key reset and a red warning when another binding (any mod or vanilla) uses the same key.
+- The "Screen buttons" screen is now a row of the hub.
+
 ## 0.4.3
 - Fixed: a list whose icon function returns null for an item no longer crashes the row (it is drawn like an item without an icon).
 

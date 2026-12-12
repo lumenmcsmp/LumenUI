@@ -33,5 +33,14 @@
   "lumenui.narrator.position": "%s de %s",
   "lumenui.narrator.grid": "Cuadrícula de %s por %s casillas",
   "lumenui.narrator.toggle": "interruptor",
-  "lumenui.narrator.slider": "control deslizante"
+  "lumenui.narrator.slider": "control deslizante",
+  "key.lumenui.hub": "Abrir el panel Lumen",
+  "key.categories.lumenui.main": "LumenUI",
+  "lumenui.hub.title": "Lumen",
+  "lumenui.hub.empty": "Ningún mod Lumen tiene ajustes para mostrar",
+  "lumenui.hub.keys": "Teclas",
+  "lumenui.hub.keys_summary": "Todas las teclas Lumen en un solo lugar; avisa si dos usan la misma",
+  "lumenui.hub.keys_tip": "En rojo: otra tecla (de cualquier mod o de vanilla) usa la misma.",
+  "lumenui.hub.keys_none": "No hay teclas Lumen",
+  "lumenui.hub.buttons_summary": "Ocultá o mové los botones que los mods agregan a inventarios y cofres"
 }

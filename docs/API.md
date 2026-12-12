@@ -46,6 +46,14 @@ public class MyModMenu implements ModMenuApi {
 Option types: `toggle`, `slider`, `choice` (cycle button), `dropdown`, `key`, `color`, `text`, `action`. Every option
 takes a default, which powers the per-option reset and "Reset all". The screen has search, scrolling and sections.
 
+## Lumen hub (`hub/`)
+
+`/lumenui` opens a list of every Lumen mod's settings (search also matches option names); `/lumenui keys` opens all Lumen key bindings with conflict warnings. A mod with a Mod Menu entrypoint (`ModMenuSupport.factory(...)`) and an id starting with `lumen` is listed automatically. Without Mod Menu:
+```java
+LumenHub.register("mymod", Component.literal("My mod"), Component.literal("What it does"), parent -> MyConfig.screen(parent));
+```
+The factory may be called with a null parent (to read the option names for search); build the screen with `ConfigBuilder` to make its options searchable.
+
 ## Lists and managers (`screen/ListScreen`, `widget/ListView`)
 
 ```java

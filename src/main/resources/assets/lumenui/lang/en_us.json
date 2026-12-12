@@ -33,5 +33,14 @@
   "lumenui.narrator.position": "%s of %s",
   "lumenui.narrator.grid": "%s by %s slot grid",
   "lumenui.narrator.toggle": "toggle",
-  "lumenui.narrator.slider": "slider"
+  "lumenui.narrator.slider": "slider",
+  "key.lumenui.hub": "Open the Lumen hub",
+  "key.categories.lumenui.main": "LumenUI",
+  "lumenui.hub.title": "Lumen",
+  "lumenui.hub.empty": "No Lumen mod has settings to show",
+  "lumenui.hub.keys": "Keys",
+  "lumenui.hub.keys_summary": "Every Lumen key in one place; warns when two use the same key",
+  "lumenui.hub.keys_tip": "Red means another key binding (any mod or vanilla) uses the same key.",
+  "lumenui.hub.keys_none": "No Lumen keys found",
+  "lumenui.hub.buttons_summary": "Hide or move the buttons the mods add to inventory and chest screens"
 }

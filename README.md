@@ -9,7 +9,7 @@ A shared GUI/UX library for the LumenMC Minecraft mods (Fabric, Minecraft 26.3).
 Thin layer over the vanilla widgets: a theme, layout helpers, reusable widgets, config screens, list/manager screens, dialogs and container overlays, all built from the GUI patterns repeated across the mods.
 
 ## Status
-Version 0.3.2. Theme, layout, widgets, config screens, lists and managers, dialogs, container overlays, toasts, tooltips and accessibility helpers. See [docs/API.md](docs/API.md) and [docs/THEME.md](docs/THEME.md); plan in [docs/PLAN.md](docs/PLAN.md).
+Version 0.5.0. The Lumen hub (`/lumenui`: every Lumen mod's settings with a global search, plus a keys page). Theme, layout, widgets, config screens, lists and managers, dialogs, container overlays, toasts, tooltips and accessibility helpers. See [docs/API.md](docs/API.md) and [docs/THEME.md](docs/THEME.md); plan in [docs/PLAN.md](docs/PLAN.md).
 
 ## Install and files
 Drop `lumenui-<version>+26.3.jar` in `mods/` (needs Fabric API). The only file it writes is `config/lumenui-buttons.txt` (hidden and moved screen buttons).

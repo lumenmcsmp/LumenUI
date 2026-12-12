@@ -50,6 +50,13 @@ public final class ConfigScreen extends LumenScreen {
         this.onSave = onSave;
     }
 
+    /** Search text of every option (label + tooltip), so the hub can tell which mod has which setting. */
+    public List<String> optionTexts() {
+        List<String> out = new ArrayList<>();
+        for (ConfigEntry e : entries) out.add(e.searchText());
+        return out;
+    }
+
     @Override
     protected void init() {
         UiLayout l = layout();
